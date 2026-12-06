@@ -67,7 +67,7 @@ except the contact form, which stays hidden (GitHub and LinkedIn remain). */
     if (!header || !button || !nav) return;
     var label = button.querySelector('.visually-hidden');
 
-    var wide = window.matchMedia('(min-width: 900px)');
+    var wide = window.matchMedia('(min-width: 1024px)'); // same breakpoint as style.css
 
     function isOpen() {
       return button.getAttribute('aria-expanded') === 'true';
@@ -105,8 +105,8 @@ except the contact form, which stays hidden (GitHub and LinkedIn remain). */
 
   /* ---------- sticky header height for scroll-margin ---------- */
 
-  // Anchored sections stop exactly under the sticky header, so the section's
-  // top border hides behind the header's border (one line instead of two).
+  // On mobile the top bar is fixed: its height is stored in --header-h so the
+  // layout and anchored sections (scroll-margin-top) start below it.
   function initHeaderOffset() {
     var bar = document.querySelector('.topbar');
     if (!bar) return;

@@ -25,7 +25,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'src');
 const DIST = path.join(ROOT, 'dist');
 
-const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="4" fill="#8a4a2e"/><text x="16" y="22.5" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="19" fill="#faf7f2">S</text></svg>\n`;
+const FAVICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#8f1f40"/><text x="16" y="22" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#fbf5f2">S</text></svg>
+`;
 
 /* ---------- helpers ---------- */
 
@@ -173,15 +174,12 @@ async function build() {
   if (!(await exists(path.join(SRC, '.htaccess')))) fail('Missing src/.htaccess');
   if (errors.length) return;
 
-  await rm(DIST, { recursive: true, force: true });
-  await copyDir(path.join(SRC, 'assets'), path.join(DIST, 'assets'));
-  await copyFile(path.join(SRC, '.htaccess'), path.join(DIST, '.htaccess'));
-  await writeFile(path.join(DIST, 'favicon.svg'), FAVICON);
-
   // Version every asset by content hash: /assets/css/style.css?v=1a2b3c4d5e
-  const versions = {};
-  for (const file of [...(await listFiles(path.join(DIST, 'assets'))), path.join(DIST, 'favicon.svg')]) {
-    const urlPath = '/' + path.relative(DIST, file).split(path.sep).join('/');
+  // (hashes come from src/, so nothing is written before all checks pass).
+  const versions = { '/favicon.svg': shortHash(Buffer.from(FAVICON)) };
+  const assetsDir = path.join(SRC, 'assets');
+  for (const file of await listFiles(assetsDir)) {
+    const urlPath = '/assets/' + path.relative(assetsDir, file).split(path.sep).join('/');
     versions[urlPath] = shortHash(await readFile(file));
   }
 
@@ -203,13 +201,19 @@ async function build() {
     ...langs.map((t) => [`${t.meta.lang}/index.html`, renderPage(t, langs)]),
   ];
 
+  // Check every page first; on any error the previous dist/ stays untouched.
+  for (const [name, html] of pages) checkHtml(name, html);
+  if (errors.length) return;
+
+  await rm(DIST, { recursive: true, force: true });
+  await copyDir(assetsDir, path.join(DIST, 'assets'));
+  await copyFile(path.join(SRC, '.htaccess'), path.join(DIST, '.htaccess'));
+  await writeFile(path.join(DIST, 'favicon.svg'), FAVICON);
   for (const [name, html] of pages) {
-    checkHtml(name, html);
     const dest = path.join(DIST, name);
     await mkdir(path.dirname(dest), { recursive: true });
     await writeFile(dest, html, 'utf8');
   }
-  if (errors.length) return;
 
   console.log(`Built ${pages.length} pages into dist/ in ${Date.now() - started} ms:`);
   for (const [name] of pages) console.log(` dist/${name}`);

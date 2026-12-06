@@ -19,7 +19,7 @@ export function esc(value) {
 
 function safeUrl(value) {
   const s = String(value ?? '');
-  if (!/^(https:\/\/|\/|#)/.test(s)) throw new Error(`Unsafe or empty URL: "${s}"`);
+  if (!/^(https:\/\/|\/(?!\/)|#)/.test(s)) throw new Error(`Unsafe or empty URL: "${s}"`);
   return esc(s);
 }
 
@@ -86,8 +86,7 @@ function extLink(t, href, text, className = '', hiddenExtra = '') {
   return `<a${cls} href="${safeUrl(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}${hiddenExtra}<span class="visually-hidden"> (${esc(t.ui.new_tab)})</span></a>`;
 }
 
-// One content section in the right-hand column. On mobile the section title
-// sticks to the top while the section scrolls.
+// One content section in the right-hand column.
 function row(id, title, content) {
   return `
 <section id="${id}" class="row" aria-labelledby="${id}-title">
