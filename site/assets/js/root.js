@@ -1,7 +1,7 @@
-/* Root chooser and 404 page.
-- Remembers the language a visitor picks.
-- On the chooser only: if a language was saved earlier, go there directly.
-Loaded as a blocking script in <head> so the redirect happens before paint. */
+/* Site root (/) and 404 page.
+   - Remembers the language a visitor picks.
+   - On the root page only: if a language was saved earlier, open it directly.
+   Loaded as a blocking script in <head> so the redirect happens before paint. */
 (function () {
   var root = document.documentElement;
   var langs = (root.getAttribute('data-langs') || 'kk ru en').split(' ');

@@ -10,13 +10,13 @@ import { fileURLToPath } from 'node:url';
 import { inflateSync } from 'node:zlib';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIST = path.join(ROOT, 'dist');
+const DIST = path.join(ROOT, 'src');
 const LANGS = ['kk', 'ru', 'en'];
 const SECTIONS = ['home', 'education', 'courses', 'projects', 'interests', 'plans', 'contact'];
 
 const read = (file) => readFileSync(file, 'utf8');
 const page = (lang) => read(path.join(DIST, lang, 'index.html'));
-const content = (lang) => JSON.parse(read(path.join(ROOT, 'src', 'content', `${lang}.json`)));
+const content = (lang) => JSON.parse(read(path.join(ROOT, 'site', 'content', `${lang}.json`)));
 const count = (html, re) => (html.match(re) || []).length;
 
 function files(dir, ext) {
@@ -91,15 +91,15 @@ test('content files have identical key structure', () => {
 test('build fails with exit code 1 when a translation key is missing', () => {
   const tmp = mkdtempSync(path.join(tmpdir(), 'site-'));
   try {
-    for (const dir of ['src', 'scripts']) cpSync(path.join(ROOT, dir), path.join(tmp, dir), { recursive: true });
-    const file = path.join(tmp, 'src', 'content', 'ru.json');
+    for (const dir of ['site', 'scripts']) cpSync(path.join(ROOT, dir), path.join(tmp, dir), { recursive: true });
+    const file = path.join(tmp, 'site', 'content', 'ru.json');
     const data = JSON.parse(read(file));
     delete data.contact.err_email;
     writeFileSync(file, JSON.stringify(data));
     const run = spawnSync(process.execPath, [path.join(tmp, 'scripts', 'build.mjs')], { encoding: 'utf8' });
     assert.equal(run.status, 1);
     assert.match(run.stderr, /missing "contact\.err_email"/);
-    assert.ok(!existsSync(path.join(tmp, 'dist')), 'nothing is written when the build fails');
+    assert.ok(!existsSync(path.join(tmp, 'src')), 'nothing is written when the build fails');
   } finally {
     rmSync(tmp, { recursive: true, force: true });
   }
@@ -116,7 +116,7 @@ test('no inline scripts, style attributes or event handlers in generated HTML', 
 });
 
 test('assets load nothing from other servers', () => {
-  for (const file of [...files(path.join(ROOT, 'src', 'assets'), '.css'), ...files(path.join(ROOT, 'src', 'assets'), '.js')]) {
+  for (const file of [...files(path.join(ROOT, 'site', 'assets'), '.css'), ...files(path.join(ROOT, 'site', 'assets'), '.js')]) {
     assert.doesNotMatch(read(file), /https?:\/\/|@import|fetch\(/, path.relative(ROOT, file));
   }
 });
@@ -124,7 +124,8 @@ test('assets load nothing from other servers', () => {
 /* 5. privacy (C5, NFR-04) */
 test('no grades, GPA, student ID, phone number or e-mail address in the content', () => {
   for (const lang of LANGS) {
-    const text = strings(content(lang)).join('\n');
+    // URLs are skipped: the repository name tsis01-<StudentID> is required by the course.
+    const text = strings(content(lang)).filter((v) => !v.startsWith('https://')).join('\n');
     assert.doesNotMatch(text, /\bGPA\b|балл|\b\d\.\d{2}\b|\b[ABCDF][+-](?=\s|$|[,.;])/u, `${lang}: grade-like text`);
     assert.doesNotMatch(text, /\b\d{2}B\d{6}\b/, `${lang}: student ID`);
     assert.doesNotMatch(text, /\+?\d[\d\s()-]{8,}\d/, `${lang}: phone-like number`);
@@ -181,7 +182,7 @@ for (const font of ['inter-400.woff', 'inter-500.woff']) {
   test(`${font} contains every Kazakh-specific letter used in kk.json`, () => {
     const used = new Set(strings(content('kk')).join('').split('').filter((c) => KAZAKH.includes(c)));
     assert.ok(used.size > 0, 'kk.json uses Kazakh letters');
-    const has = cmapLookup(woffCmap(readFileSync(path.join(ROOT, 'src', 'assets', 'fonts', font))));
+    const has = cmapLookup(woffCmap(readFileSync(path.join(ROOT, 'site', 'assets', 'fonts', font))));
     const missing = [...used].filter((c) => !has(c.codePointAt(0)));
     assert.deepEqual(missing, []);
   });
@@ -210,5 +211,19 @@ for (const lang of LANGS) {
       assert.match(html, new RegExp(`<label for="${id}">`), `label for ${id}`);
       assert.match(html, new RegExp(`id="${id}"[^>]*aria-describedby="${id}-error"`), `error link for ${id}`);
     }
+  });
+}
+
+/* 9. markers required by the course's automated checker */
+for (const file of ['index.html', 'kk/index.html', 'ru/index.html', 'en/index.html']) {
+  test(`${file} has language buttons and all data-section blocks`, () => {
+    const html = read(path.join(DIST, file));
+    for (const l of LANGS) assert.match(html, new RegExp(`data-testid="lang-${l}"`), `lang-${l}`);
+    assert.match(html, /data-testid="menu"/);
+    for (const s of ['intro', 'education', 'subjects', 'activities', 'projects', 'plans', 'contact', 'privacy']) {
+      assert.match(html, new RegExp(`data-section="${s}"`), s);
+    }
+    assert.match(html, /<meta name="viewport"/);
+    assert.doesNotMatch(html, /(src|href)="http:\/\//, 'insecure http:// asset or link');
   });
 }

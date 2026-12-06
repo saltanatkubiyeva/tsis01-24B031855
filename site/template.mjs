@@ -86,10 +86,13 @@ function extLink(t, href, text, className = '', hiddenExtra = '') {
   return `<a${cls} href="${safeUrl(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}${hiddenExtra}<span class="visually-hidden"> (${esc(t.ui.new_tab)})</span></a>`;
 }
 
+// Names of the content blocks expected by the course's automated checker.
+const SECTION_NAMES = { home: 'intro', education: 'education', courses: 'subjects', interests: 'activities', projects: 'projects', plans: 'plans', contact: 'contact' };
+
 // One content section in the right-hand column.
 function row(id, title, content) {
   return `
-<section id="${id}" class="row" aria-labelledby="${id}-title">
+<section id="${id}" class="row" data-section="${SECTION_NAMES[id]}" aria-labelledby="${id}-title">
 <h2 id="${id}-title" class="row-label">${esc(title)}</h2>
 <div class="row-body reveal">${content}
 </div>
@@ -100,7 +103,7 @@ function langLink(l, currentLang, className = '') {
   const code = esc(l.meta.lang);
   const current = l.meta.lang === currentLang ? ' aria-current="page"' : '';
   const cls = className ? ` class="${className}"` : '';
-  return `<a${cls} href="/${code}/" lang="${code}" hreflang="${code}" data-lang-link="${code}"${current}>`;
+  return `<a${cls} href="/${code}/" lang="${code}" hreflang="${code}" data-lang-link="${code}" data-testid="lang-${code}"${current}>`;
 }
 
 const ICON_MENU = `<svg class="icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path class="icon-open" d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path class="icon-close" d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
@@ -130,7 +133,7 @@ ${langItems}
 <button type="button" class="icon-button theme-toggle" data-theme-toggle aria-pressed="false" hidden>
 ${ICON_THEME}<span class="visually-hidden">${esc(t.ui.theme)}</span>
 </button>
-<button type="button" class="icon-button menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="site-nav" data-label-open="${esc(t.ui.menu_open)}" data-label-close="${esc(t.ui.menu_close)}" hidden>
+<button type="button" class="icon-button menu-toggle" data-menu-toggle data-testid="menu" aria-expanded="false" aria-controls="site-nav" data-label-open="${esc(t.ui.menu_open)}" data-label-close="${esc(t.ui.menu_close)}" hidden>
 ${ICON_MENU}<span class="visually-hidden">${esc(t.ui.menu_open)}</span>
 </button>
 </div>
@@ -274,7 +277,7 @@ data-msg-summary="${esc(c.err_summary)}" data-msg-ok="${esc(c.ok)}" data-msg-ret
 
 function footer(t) {
   const f = t.footer;
-  return `<footer class="site-footer">
+  return `<footer class="site-footer" data-section="privacy">
 <h2 class="footer-title" id="privacy-title">${esc(f.privacy_title)}</h2>
 <p class="footer-privacy">${esc(f.privacy)}</p>
 <p class="footer-meta">© ${esc(t.site.year)} ${esc(f.rights)} <span aria-hidden="true">·</span> ${extLink(t, t.site.source, f.source)}</p>
@@ -283,7 +286,9 @@ function footer(t) {
 
 /* ---------- public renderers ---------- */
 
-export function renderPage(t, langs) {
+// `root: true` renders the same page for the site root (/), which also
+// remembers a visitor's earlier language choice (root.js).
+export function renderPage(t, langs, { root = false } = {}) {
   const body = `<a class="skip-link" href="#main">${esc(t.ui.skip)}</a>
 <div class="spotlight" aria-hidden="true"></div>
 <div class="layout">
@@ -303,8 +308,12 @@ ${footer(t)}
     description: t.meta.description,
     canonical: `/${t.meta.lang}/`,
     langs,
-    scripts: [{ src: '/assets/js/theme-init.js' }, { src: '/assets/js/main.js', defer: true }],
-    page: 'home',
+    scripts: [
+      { src: '/assets/js/theme-init.js' },
+      ...(root ? [{ src: '/assets/js/root.js' }] : []),
+      { src: '/assets/js/main.js', defer: true },
+    ],
+    page: root ? 'chooser' : 'home',
     body,
   });
 }
@@ -346,38 +355,5 @@ ${choices}
     page: 'notfound',
     body,
     noindex: true,
-  });
-}
-
-// Root language chooser. The first language in `langs` is used for the
-// document language; every choice carries its own lang attribute.
-export function renderChooser(langs) {
-  const first = langs[0];
-  const choices = langs
-    .map((l) => `<li>${langLink(l, null, 'choice')}<span class="choice-label">${esc(l.meta.label)}</span><span class="choice-note">${esc(l.hero.eyebrow)}</span></a></li>`)
-    .join('\n ');
-
-  const body = `<main id="main" class="standalone">
-<div class="wrap standalone-inner">
-<h1 class="standalone-title">${esc(first.hero.name)}</h1>
-<nav aria-label="${esc(langs.map((l) => l.ui.lang_label).join(' / '))}">
-<ul class="choices">
-${choices}
-
-</ul>
-</nav>
-</div>
-</main>`;
-
-  return documentShell({
-    site: first.site,
-    lang: first.meta.lang,
-    title: first.meta.title,
-    description: first.meta.description,
-    canonical: '/',
-    langs,
-    scripts: [{ src: '/assets/js/theme-init.js' }, { src: '/assets/js/root.js' }],
-    page: 'chooser',
-    body,
   });
 }

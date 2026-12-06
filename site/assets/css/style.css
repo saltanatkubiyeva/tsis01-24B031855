@@ -777,12 +777,6 @@ a:hover .arrow {
   font-weight: 500;
 }
 
-.choice-note {
-  color: var(--muted);
-  font-size: var(--step--1);
-  text-align: right;
-}
-
 /* ---------- reveal on scroll (only when main.js enables it) ---------- */
 
 .reveal-ready .reveal {
@@ -851,8 +845,9 @@ a:hover .arrow {
     display: flex;
     flex-direction: column;
     width: 46%;
-    max-height: 100vh;
-    padding-block: 6rem;
+    height: 100vh;
+    padding-block: clamp(3rem, 9vh, 6rem) clamp(2.5rem, 7vh, 4.5rem);
+    overflow-y: auto;
   }
 
   .hero-intro {
@@ -862,12 +857,17 @@ a:hover .arrow {
 
   .site-nav {
     order: 2;
-    margin-top: 4rem;
+    margin-top: clamp(2rem, 7vh, 4rem);
+  }
+
+  .site-nav a {
+    padding-block: 0.5rem;
   }
 
   .socials {
     order: 3;
     margin-top: auto;
+    padding-top: 2rem;
   }
 
   /* On desktop the top bar becomes a quiet row of tools under the links. */
@@ -875,7 +875,7 @@ a:hover .arrow {
     order: 4;
     position: static;
     justify-content: flex-start;
-    margin: 0.5rem 0 0 -0.35rem;
+    margin: 0.75rem 0 0 -0.35rem;
     padding: 0;
     border: 0;
     background: none;
@@ -890,11 +890,11 @@ a:hover .arrow {
 
   .content {
     width: 54%;
-    padding-block: 6rem;
+    padding-block: clamp(3rem, 9vh, 6rem) 0;
   }
 
   .row {
-    padding-block: 0 6rem;
+    padding-block: 0 5rem;
   }
 
   .row-label {

@@ -1,4 +1,4 @@
-"""Browser end-to-end checks for the built site (dist/).
+"""Browser end-to-end checks for the built site (src/).
 
 Optional dev tool: needs Python 3 + Playwright and a Chromium/Chrome browser.
     node scripts/build.mjs && node scripts/serve.mjs 8080 &
@@ -76,8 +76,13 @@ async def run():
 
         ctx, page = await new_page(browser, 1280)
         await page.goto(f"{BASE}/")
-        choices = await page.locator(".choices a").count()
-        check("AC-04", "root shows a chooser with three languages on first visit", choices == 3, str(choices))
+        lang_attr = await page.get_attribute("html", "lang")
+        sections = await page.locator("[data-section]").count()
+        await page.click("[data-testid='lang-ru']")
+        await page.wait_for_load_state()
+        check("AC-04", "first visit to / shows the full English page; RU button switches <html lang> to ru",
+              lang_attr == "en" and sections == 8 and await page.get_attribute("html", "lang") == "ru",
+              f"{lang_attr} {sections}")
         await ctx.close()
 
         # AC-05 metadata translated
