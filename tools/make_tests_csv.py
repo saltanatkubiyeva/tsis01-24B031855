@@ -28,8 +28,8 @@ extra = [
  ("T-19","AC-19","deployed","Open http://saltanatkubiyeva.freedev.app/ ; read response headers of /en/","Redirect to https; CSP, X-Content-Type-Options, Referrer-Policy, X-Frame-Options, HSTS set","{T19}","{T19R}",E+"t19-https-deployed.png",""),
  ("T-20","","security","Scan generated HTML and assets for inline scripts/styles/handlers and external URLs; load pages with the production CSP","None found; no CSP violations; only same-origin requests","None found; 0 CSP violations; same-origin only","PASS",U+"; "+B,"CSP tightened (review R-09)"),
  ("T-21","","error handling","Block localStorage; disable JavaScript; break a translation key and build","Site works without storage and without JS; build fails with exit 1 and writes nothing","No script errors; content and nav visible without JS; build exit 1, nothing written","PASS",U+"; "+B,"Build checks pages before writing (review R-08)"),
- ("T-22","","browser compatibility","Open the deployed site in desktop Chrome (owner's browser) and headless Chrome; {T22S}","Layout, theme, language switch and form work","{T22}","{T22R}",E+"t22-deployed-chrome.png",""),
- ("T-23","","deployed","On the public URL: open /, /kk/, /ru/, /en/ at desktop and 375 px; check assets, Kazakh letters, nav, form messages","Everything loads over HTTPS; Kazakh letters render in Inter; no missing assets","{T23}","{T23R}",E+"t23-deployed-kk-desktop.png; "+E+"t23-deployed-kk-mobile.png",""),
+ ("T-22","","browser compatibility","Open the deployed site in desktop Chrome (owner's browser) and headless Chrome; {T22S}","Layout, theme, language switch and form work","{T22}","{T22R}",E+"t19-https-deployed.png",""),
+ ("T-23","","deployed","On the public URL: open /, /kk/, /ru/, /en/ at desktop and 375 px; check assets, Kazakh letters, nav, form messages","Everything loads over HTTPS; Kazakh letters render in Inter; no missing assets","{T23}","{T23R}",E+"t23-deployed-kk.png",""),
  ("T-24","","usability","Manual user test with another person (8 tasks, docs/user-test-protocol.md)","Tasks completed without help","{T24}","{T24R}","docs/04_testing.md#manual-user-testing","{T24F}"),
 ]
 import json, os

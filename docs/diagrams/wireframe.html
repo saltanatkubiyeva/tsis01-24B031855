@@ -1,27 +1,35 @@
-<!doctype html><meta charset="utf-8"><style>
-body{margin:0;font:14px/1.4 "DejaVu Sans Mono",monospace;color:#333;background:#fff}
-.f{border:2px solid #444;margin:16px;background:#fff}
-.bar{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #444;padding:10px 16px}
-.b{border:1.5px dashed #777;padding:6px 10px;display:inline-block}
-.wrap{max-width:var(--w);margin:0 auto;padding:16px}
-.sec{border-top:1.5px solid #bbb;padding:14px 0;display:grid;grid-template-columns:var(--cols);gap:12px}
-.lab{color:#666;font-size:12px;text-transform:uppercase}
-.l{height:10px;background:#ccc;margin:6px 0}
-.l.s{width:60%}.l.m{width:80%}
-.big{height:26px;background:#999;width:55%;margin:8px 0}
+<!doctype html><meta charset="utf-8"><title>Wireframe — final layout</title><style>
+body{margin:0;font:13px/1.4 "DejaVu Sans Mono",monospace;color:#333;background:#fff}
+.f{border:2px solid #444;margin:14px}
+.b{border:1.5px dashed #777;padding:4px 8px;display:inline-block;margin:2px}
+.l{height:9px;background:#ccc;margin:6px 0}.l.s{width:55%}.l.m{width:80%}
+.big{height:24px;background:#999;width:70%;margin:6px 0}
+.lab{color:#666;font-size:11px;text-transform:uppercase;margin-top:14px}
 .note{font-size:11px;color:#a33}
-h3{margin:0 0 6px;font-size:13px}
+.cols{display:flex;gap:24px;padding:20px}
+.left{width:42%;border-right:1.5px dotted #aaa;padding-right:16px}
+.right{flex:1}
+.card{border:1.5px solid #bbb;padding:8px;margin:6px 0}
+.bar{display:flex;justify-content:space-between;border-bottom:2px solid #444;padding:6px 10px}
 </style>
-<body style="--w:760px;--cols:160px 1fr" id="d">
-<div class="f" id="frame">
- <div class="bar"><span><b>SK</b></span><span class="nav"><span class="b">Education</span> <span class="b">Courses</span> <span class="b">Projects</span> <span class="b">Interests</span> <span class="b">Plans</span> <span class="b">Contact</span></span><span><span class="b">ҚАЗ | РУС | ENG</span> <span class="b">☾</span></span></div>
- <div class="wrap">
-  <div style="padding:40px 0 30px"><div class="lab">Information Systems student · KBTU</div><div class="big"></div><div class="l m"></div><div class="l s"></div><span class="b">GitHub</span> <span class="b">LinkedIn</span><div class="note">Hero: name + intro + language selector visible without scrolling (AC-01)</div></div>
-  <div class="sec"><div class="lab">Education</div><div><h3>KBTU — SITE, Information Systems</h3><div class="l m"></div><h3>School No. 36, Oral</h3><div class="l s"></div></div></div>
-  <div class="sec"><div class="lab">Courses</div><div style="display:grid;grid-template-columns:var(--c2,1fr 1fr);gap:10px"><div><h3>Subject</h3><div class="l"></div></div><div><h3>Subject</h3><div class="l"></div></div><div><h3>Subject</h3><div class="l"></div></div><div><h3>Subject</h3><div class="l"></div></div></div></div>
-  <div class="sec"><div class="lab">Projects</div><div><h3>Project title ↗</h3><div class="lab">stack · type</div><div class="l m"></div><h3>Project title ↗</h3><div class="l m"></div></div></div>
-  <div class="sec"><div class="lab">Interests</div><div><div class="l m"></div><div class="l s"></div></div></div>
-  <div class="sec"><div class="lab">Plans</div><div><div class="l m"></div><div class="l s"></div></div></div>
-  <div class="sec"><div class="lab">Contact</div><div><span class="b">Name ____</span> <span class="b">E-mail ____</span><div class="b" style="display:block;height:50px;margin:8px 0">Message</div><span class="b">Send →</span><div class="note">Inline validation messages under each field (AC-09)</div></div></div>
-  <div class="sec" style="font-size:12px"><div class="lab">Footer</div><div><div class="l s"></div>Privacy statement · © 2026</div></div>
- </div></div></body>
+<div id="desktop" class="f" style="width:1000px"><div class="cols">
+ <div class="left"><div class="big"></div><div class="l s"></div><div class="l m"></div>
+  <div class="lab">nav (line + label, current item longer)</div>
+  <div>—— ABOUT</div><div>— EDUCATION</div><div>— COURSES</div><div>— PROJECTS</div><div>— INTERESTS</div><div>— PLANS</div><div>— CONTACT</div>
+  <div style="margin-top:30px"><span class="b">GitHub ↗</span><span class="b">LinkedIn ↗</span></div>
+  <div><span class="b">Қаз | Рус | Eng</span><span class="b">◐</span></div>
+  <div class="note">sticky left column (≥1024 px)</div></div>
+ <div class="right"><div class="lab">About</div><div class="l"></div><div class="l m"></div><span class="b">See projects</span><span class="b">Get in touch</span>
+  <div class="lab">Education</div><div class="card">KBTU — SITE · IS<div class="l s"></div></div><div class="card">School No. 36, Oral</div>
+  <div class="lab">Courses</div><div class="l m"></div><div class="l s"></div>
+  <div class="lab">Projects</div><div class="card">Title ↗<div class="l"></div><span class="b">tag</span><span class="b">tag</span></div>
+  <div class="lab">Interests · Plans · Contact</div><div class="l m"></div>
+  <div><span class="b">Name ___</span><span class="b">E-mail ___</span></div><div class="b" style="display:block;height:30px">Message</div><span class="b">Send</span>
+  <div class="lab">Footer: privacy statement</div><div class="l s"></div>
+  <div class="note">right column scrolls; cursor glow in background</div></div>
+</div></div>
+<div id="mobile" class="f" style="width:360px">
+ <div class="bar"><b>Name</b><span><span class="b">Қаз|Рус|Eng</span><span class="b">◐</span><span class="b">☰</span></span></div>
+ <div style="padding:12px"><div class="note">fixed top bar; ☰ opens section menu</div><div class="big"></div><div class="l s"></div><div class="l m"></div><span class="b">GitHub ↗</span><span class="b">LinkedIn ↗</span>
+ <div class="lab">About</div><div class="l"></div><div class="lab">Education</div><div class="card"><div class="l s"></div></div><div class="lab">Courses</div><div class="l m"></div><div class="lab">…</div>
+ <div class="lab">Contact</div><span class="b">Name</span><span class="b">E-mail</span><div class="b" style="display:block;height:30px">Message</div><span class="b">Send</span></div></div>

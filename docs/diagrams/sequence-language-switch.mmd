@@ -3,25 +3,23 @@ sequenceDiagram
     actor V as Visitor
     participant B as Browser
     participant S as InfinityFree web server
-    participant JS as main.js
+    participant JS as main.js / root.js
     participant LS as localStorage
 
-    V->>B: Open https://saltanatkubiyeva.../
+    V->>B: Open https://saltanatkubiyeva.freedev.app/
     B->>S: GET /
-    S-->>B: index.html (root chooser)
-    B->>LS: read "lang"
-    alt saved language exists
-        LS-->>B: "ru"
-    else no saved language
-        B->>B: match navigator.languages to kk / ru / en (default en)
+    S-->>B: index.html (English page, lang="en")
+    JS->>LS: read "lang"
+    alt a language was saved earlier
+        JS->>B: location.replace("/kk/") (or /ru/, /en/)
+    else first visit
+        B->>V: English page with KK / RU / EN buttons
     end
-    B->>S: GET /ru/
-    S-->>B: ru/index.html (lang="ru", UTF-8)
     V->>B: Scroll to #projects
-    JS->>JS: IntersectionObserver marks current section
-    JS->>B: update language links to /kk/#projects, /en/#projects
-    V->>B: Click "Қаз"
+    JS->>JS: IntersectionObserver marks the current section
+    JS->>B: rewrite language links to /kk/#projects, /ru/#projects
+    V->>B: Click "Қаз" (data-testid="lang-kk")
     JS->>LS: save "lang" = "kk"
     B->>S: GET /kk/#projects
-    S-->>B: kk/index.html
+    S-->>B: kk/index.html (lang="kk", UTF-8)
     B->>V: Kazakh page scrolled to #projects

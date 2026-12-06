@@ -1,32 +1,37 @@
 flowchart LR
-    subgraph repo["Repository (source)"]
+    subgraph repo["Repository"]
         direction TB
-        C["content/<br/>kk.json · ru.json · en.json<br/>(all text)"]
-        T["template.mjs<br/>(semantic HTML structure)"]
-        B["scripts/build.mjs<br/>(Node, no dependencies)<br/>validates keys, renders pages"]
-        A["assets/<br/>css/style.css<br/>js/theme-init.js · main.js · root.js<br/>fonts/ (OFL)"]
-        H[".htaccess<br/>HTTPS redirect, headers, 404"]
+        C["site/content/<br/>kk.json · ru.json · en.json<br/>(all text)"]
+        T["site/template.mjs<br/>(semantic HTML, escaping)"]
+        A["site/assets/<br/>css/style.css · js/theme-init.js · main.js · root.js<br/>fonts/ (Inter, OFL)"]
+        H["site/.htaccess<br/>HTTPS redirect, CSP, headers, 404"]
+        B["scripts/build.mjs<br/>(Node, no dependencies)<br/>checks keys + HTML, renders pages"]
+        TS["tests/<br/>build · contrast · e2e"]
         C --> B
         T --> B
+        A --> B
+        H --> B
+        TS -. checks .-> B
     end
-    subgraph dist["dist/ (release uploaded to InfinityFree htdocs)"]
+    subgraph out["src/ = files uploaded to InfinityFree htdocs"]
         direction TB
         P["index.html · 404.html<br/>kk/ · ru/ · en/ index.html"]
-        AS["assets/"]
-        HT[".htaccess"]
+        AS["assets/ · favicon.svg · .htaccess"]
     end
     B --> P
-    A --> AS
-    H --> HT
+    B --> AS
     subgraph client["Visitor's browser"]
         direction TB
-        TI["theme-init.js<br/>apply theme before paint"]
-        M["main.js<br/>menu · theme toggle · language links ·<br/>form validation · reveal"]
+        TI["theme-init.js<br/>theme before first paint"]
+        M["main.js<br/>menu · theme · header offset · spotlight ·<br/>section-aware language links · form validation"]
+        R["root.js<br/>saved-language redirect on /"]
         LS[("localStorage<br/>theme, lang")]
-        MC["Mail client (mailto:)"]
+        MC["Visitor's mail app (mailto:)"]
     end
     P --> TI
     P --> M
+    P --> R
     M <--> LS
+    R <--> LS
     TI --> LS
     M --> MC

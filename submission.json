@@ -16,7 +16,7 @@
   "known_limitations": [
     "InfinityFree runs a JavaScript anti-bot check and sets a __test cookie on the first visit; this cannot be disabled on the free plan.",
     "The contact form opens the visitor's own mail app (mailto); visitors without a configured mail app should use LinkedIn.",
-    "Tested in Chromium-based browsers (Chrome desktop and headless Chrome); Firefox and Safari were not tested.",
+    "Tested in Chrome on desktop, headless Chrome and Chrome on iPhone (user test); Firefox and desktop Safari were not tested.",
     "Lighthouse was not run on the deployed site because the host's anti-bot check blocks automated tools."
   ]
 }
