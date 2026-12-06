@@ -1,0 +1,7 @@
+URL: https://saltanatkubiyeva.freedev.app
+Commit: v1.0
+Test credentials: not required (the site has no login)
+Known limitations:
+- InfinityFree runs a JavaScript anti-bot check and sets a __test cookie on the first visit; this cannot be disabled on the free plan and blocks automated tools such as Lighthouse.
+- The contact form opens the visitor's own mail app (mailto); visitors without a configured mail app should use LinkedIn.
+- Tested in Chrome on desktop, headless Chrome and Chrome on iPhone (user test); Firefox and desktop Safari were not tested.

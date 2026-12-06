@@ -1,0 +1,214 @@
+TAP version 13
+# Subtest: /kk/ declares lang="kk", UTF-8, translated title and description, hreflang links
+ok 1 - /kk/ declares lang="kk", UTF-8, translated title and description, hreflang links
+  ---
+  duration_ms: 2.108695
+  type: 'test'
+  ...
+# Subtest: /ru/ declares lang="ru", UTF-8, translated title and description, hreflang links
+ok 2 - /ru/ declares lang="ru", UTF-8, translated title and description, hreflang links
+  ---
+  duration_ms: 0.331356
+  type: 'test'
+  ...
+# Subtest: /en/ declares lang="en", UTF-8, translated title and description, hreflang links
+ok 3 - /en/ declares lang="en", UTF-8, translated title and description, hreflang links
+  ---
+  duration_ms: 0.239754
+  type: 'test'
+  ...
+# Subtest: titles and descriptions are different in every language (AC-05)
+ok 4 - titles and descriptions are different in every language (AC-05)
+  ---
+  duration_ms: 0.583175
+  type: 'test'
+  ...
+# Subtest: all language pages have the same section ids and the same number of items
+ok 5 - all language pages have the same section ids and the same number of items
+  ---
+  duration_ms: 0.977558
+  type: 'test'
+  ...
+# Subtest: content files have identical key structure
+ok 6 - content files have identical key structure
+  ---
+  duration_ms: 1.499345
+  type: 'test'
+  ...
+# Subtest: build fails with exit code 1 when a translation key is missing
+ok 7 - build fails with exit code 1 when a translation key is missing
+  ---
+  duration_ms: 37.56679
+  type: 'test'
+  ...
+# Subtest: no inline scripts, style attributes or event handlers in generated HTML
+ok 8 - no inline scripts, style attributes or event handlers in generated HTML
+  ---
+  duration_ms: 1.270904
+  type: 'test'
+  ...
+# Subtest: assets load nothing from other servers
+ok 9 - assets load nothing from other servers
+  ---
+  duration_ms: 0.971932
+  type: 'test'
+  ...
+# Subtest: no grades, GPA, student ID, phone number or e-mail address in the content
+ok 10 - no grades, GPA, student ID, phone number or e-mail address in the content
+  ---
+  duration_ms: 1.013944
+  type: 'test'
+  ...
+# Subtest: inter-400.woff contains every Kazakh-specific letter used in kk.json
+ok 11 - inter-400.woff contains every Kazakh-specific letter used in kk.json
+  ---
+  duration_ms: 1.821748
+  type: 'test'
+  ...
+# Subtest: inter-500.woff contains every Kazakh-specific letter used in kk.json
+ok 12 - inter-500.woff contains every Kazakh-specific letter used in kk.json
+  ---
+  duration_ms: 1.019713
+  type: 'test'
+  ...
+# Subtest: external links use https and rel="noopener noreferrer"
+ok 13 - external links use https and rel="noopener noreferrer"
+  ---
+  duration_ms: 0.777866
+  type: 'test'
+  ...
+# Subtest: /kk/ has one h1, a skip link, landmarks and labelled form fields
+ok 14 - /kk/ has one h1, a skip link, landmarks and labelled form fields
+  ---
+  duration_ms: 0.354507
+  type: 'test'
+  ...
+# Subtest: /ru/ has one h1, a skip link, landmarks and labelled form fields
+ok 15 - /ru/ has one h1, a skip link, landmarks and labelled form fields
+  ---
+  duration_ms: 0.623579
+  type: 'test'
+  ...
+# Subtest: /en/ has one h1, a skip link, landmarks and labelled form fields
+ok 16 - /en/ has one h1, a skip link, landmarks and labelled form fields
+  ---
+  duration_ms: 0.148148
+  type: 'test'
+  ...
+# Subtest: index.html has language buttons and all data-section blocks
+ok 17 - index.html has language buttons and all data-section blocks
+  ---
+  duration_ms: 0.211856
+  type: 'test'
+  ...
+# Subtest: kk/index.html has language buttons and all data-section blocks
+ok 18 - kk/index.html has language buttons and all data-section blocks
+  ---
+  duration_ms: 0.135049
+  type: 'test'
+  ...
+# Subtest: ru/index.html has language buttons and all data-section blocks
+ok 19 - ru/index.html has language buttons and all data-section blocks
+  ---
+  duration_ms: 0.172921
+  type: 'test'
+  ...
+# Subtest: en/index.html has language buttons and all data-section blocks
+ok 20 - en/index.html has language buttons and all data-section blocks
+  ---
+  duration_ms: 0.198111
+  type: 'test'
+  ...
+# Subtest: light theme: --text on --bg has contrast ≥ 4.5:1
+ok 21 - light theme: --text on --bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 1.85217
+  type: 'test'
+  ...
+# Subtest: light theme: --muted on --bg has contrast ≥ 4.5:1
+ok 22 - light theme: --muted on --bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.132867
+  type: 'test'
+  ...
+# Subtest: light theme: --accent on --bg has contrast ≥ 4.5:1
+ok 23 - light theme: --accent on --bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.065399
+  type: 'test'
+  ...
+# Subtest: light theme: --error on --bg has contrast ≥ 4.5:1
+ok 24 - light theme: --error on --bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.057529
+  type: 'test'
+  ...
+# Subtest: light theme: --on-accent on --accent has contrast ≥ 4.5:1
+ok 25 - light theme: --on-accent on --accent has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.103506
+  type: 'test'
+  ...
+# Subtest: light theme: --text on --field-bg has contrast ≥ 4.5:1
+ok 26 - light theme: --text on --field-bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.105661
+  type: 'test'
+  ...
+# Subtest: light theme: --field-border on --field-bg has contrast ≥ 3:1
+ok 27 - light theme: --field-border on --field-bg has contrast ≥ 3:1
+  ---
+  duration_ms: 0.077004
+  type: 'test'
+  ...
+# Subtest: dark theme: --text on --bg has contrast ≥ 4.5:1
+ok 28 - dark theme: --text on --bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.048511
+  type: 'test'
+  ...
+# Subtest: dark theme: --muted on --bg has contrast ≥ 4.5:1
+ok 29 - dark theme: --muted on --bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.17939
+  type: 'test'
+  ...
+# Subtest: dark theme: --accent on --bg has contrast ≥ 4.5:1
+ok 30 - dark theme: --accent on --bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.207036
+  type: 'test'
+  ...
+# Subtest: dark theme: --error on --bg has contrast ≥ 4.5:1
+ok 31 - dark theme: --error on --bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.075374
+  type: 'test'
+  ...
+# Subtest: dark theme: --on-accent on --accent has contrast ≥ 4.5:1
+ok 32 - dark theme: --on-accent on --accent has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.041439
+  type: 'test'
+  ...
+# Subtest: dark theme: --text on --field-bg has contrast ≥ 4.5:1
+ok 33 - dark theme: --text on --field-bg has contrast ≥ 4.5:1
+  ---
+  duration_ms: 0.031002
+  type: 'test'
+  ...
+# Subtest: dark theme: --field-border on --field-bg has contrast ≥ 3:1
+ok 34 - dark theme: --field-border on --field-bg has contrast ≥ 3:1
+  ---
+  duration_ms: 0.028817
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 213.64963

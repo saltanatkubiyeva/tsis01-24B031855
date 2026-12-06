@@ -1,0 +1,50 @@
+id,type,parent,text,priority,iteration
+FR-01,FR,,"The home section shows the owner's name, a short introduction (who she is, what she studies) and a clearly visible language selector.",high,1
+FR-02,FR,,"The visitor can switch between Kazakh, Russian and English from every page; after switching, the same section stays in view.",high,1
+FR-03,FR,,"The Education section presents KBTU (School of Information Technology and Engineering, Information Systems, 3rd year, expected graduation May 2028) and the previous school (Secondary School No. 36 named after M. B. Ikhsanov, Oral).",high,1
+FR-04,FR,,"The Courses section lists selected completed subjects with an accurate one-sentence description of each, without grades.",high,1
+FR-05,FR,,"The Projects section presents selected public projects with a description, the technologies used, the type of work (individual / team) and a link to the public repository.",high,1
+FR-06,FR,,The Interests section presents hobbies and activities outside the curriculum.,high,1
+FR-07,FR,,The Plans section presents future study and career plans.,high,1
+FR-08,FR,,"The Contact section offers professional links (GitHub, LinkedIn) and a contact form (name, e-mail, message) that validates input and shows localized error messages before opening the visitor's mail client.",high,2
+FR-09,FR,,Every page shows a short privacy statement that explains what is and is not collected.,high,1
+FR-10,FR,,The visitor can switch between the dark (default) and light themes; the chosen theme is remembered.,medium,2
+FR-11,FR,,"A navigation menu links to every section; on narrow screens it collapses into a menu button that can be opened and closed with mouse, touch or keyboard.",high,1
+FR-12,FR,,Unknown URLs show a localized 404 page with links back to the home page in all three languages.,medium,2
+NFR-01,NFR,,"Responsiveness: Layout adapts from 320 px to 1920 px wide. Measure: No horizontal scrolling at 320, 375, 768, 1280, 1920 px",high,1
+NFR-02,NFR,,Usability: Any section is reachable in at most 2 interactions from any page; language switch takes 1 interaction. Measure: Manual test + user test,high,1
+NFR-03,NFR,,"Accessibility: WCAG 2.1 AA: semantic landmarks, skip link, visible focus, keyboard operability, text contrast ≥ 4.5:1 in both themes, meaningful page titles, correct `lang`. Measure: Lighthouse Accessibility ≥ 95; axe: 0 serious/critical issues; contrast script passes",high,2
+NFR-04,NFR,,"Privacy: No phone, address, grades, IDs or documents; the site's own code sets no cookies and uses no analytics, trackers or third-party requests. The hosting provider's security cookie (`__test`) is disclosed in the privacy statement. Measure: Content review; network panel shows only same-origin requests",high,1
+NFR-05,NFR,,"Security: Site is served over HTTPS (HTTP redirects to HTTPS); no secrets in the repository; security headers (CSP, X-Content-Type-Options, Referrer-Policy, frame protection) are set; no inline scripts. Measure: Header check on deployed site; secret scan of repository",high,2
+NFR-06,NFR,,Performance: Fast on mobile: no frameworks or external CDNs; total transfer of a language page < 350 KB. Measure: Lighthouse Performance ≥ 90 (mobile) on the deployed site,high,2
+NFR-07,NFR,,"Maintainability: All text lives in one content file per language, separate from the template and styles; a dependency-free build script generates the pages and fails on missing translation keys. Measure: Build passes; adding a string requires editing content files only",high,1
+NFR-08,NFR,,"Compatibility: Works in current Chrome, Firefox, Safari and Edge, and the site's own content stays readable with JavaScript disabled (tested on a local build, because the host's anti-bot check requires JavaScript on the first visit). Measure: Cross-browser checks; JS-disabled check",high,1
+NFR-09,NFR,,"Internationalization: All pages are UTF-8 and declare the correct language (`kk`, `ru`, `en`); Kazakh letters render correctly. Measure: Source check + visual check on deployed site",high,1
+US-01,US,FR-01,"As a recruiter, I want to see who Saltanat is right after opening the site, so that I can decide quickly whether her profile is relevant.",high,1
+US-02,US,FR-02,"As a Kazakh-speaking visitor, I want to read the site in Kazakh and switch language at any time, so that I understand all content.",high,1
+US-03,US,FR-03,"As an instructor, I want to see the university, major, previous school and completed subjects, so that I can confirm the required content is present.",high,1
+US-04,US,FR-05,"As a recruiter, I want to see projects with links, so that I can verify Saltanat's practical skills.",high,1
+US-05,US,FR-08,"As a visitor, I want to contact Saltanat through the site, so that I do not have to search for her details elsewhere.",high,2
+US-06,US,FR-10,"As a visitor using a phone at night, I want a dark theme and a usable mobile menu, so that reading is comfortable.",high,2
+US-07,US,FR-11,"As a keyboard or screen-reader user, I want to navigate the site without a mouse, so that I can access all content.",high,2
+US-08,US,FR-09,"As a visitor, I want to know what data the site collects, so that I can trust it.",high,1
+US-09,US,FR-12,"As a visitor who follows a broken link, I want a helpful error page, so that I can return to the site.",high,2
+AC-01,AC,US-01,"Given I open the site on a 1280 px screen, when the page loads, then the name, the role ""Information Systems student at KBTU"" and the language selector are visible without scrolling.",high,1
+AC-02,AC,US-01,"Given I open the site on a 375 px phone, when the page loads, then the name and the introduction are visible without horizontal scrolling and the menu button is reachable.",high,1
+AC-03,AC,US-02,"Given I am reading any section in English, when I select ""Қаз"", then the Kazakh version opens at the same section, and the page `lang` attribute is `kk`.",high,1
+AC-04,AC,US-02,"Given I open the root address, when I have not chosen a language before, then the full English page opens with the KK / RU / EN buttons visible; when I chose a language earlier, then that language opens directly.",high,1
+AC-05,AC,US-02,"Given any language version, when I review navigation labels, buttons, form messages, page title and meta description, then none of them are in another language.",high,1
+AC-06,AC,US-03,"Given the Education section, when I read it, then KBTU, the faculty, the major, the year of study, the expected graduation date and the previous school are shown.",high,1
+AC-07,AC,US-03,"Given the Courses section, when I read it, then each subject has a short description and no grade or GPA is shown anywhere on the site.",high,1
+AC-08,AC,US-04,"Given the Projects section, when I view a project, then I see its purpose, technologies, whether it was individual or team work, and a working link that opens the public repository in a new tab.",high,1
+AC-09,AC,US-05,"Given the contact form, when I submit it with an empty name, an invalid e-mail or a message shorter than 10 characters, then the form is not sent, each invalid field shows a message in the current language, and focus moves to the first invalid field.",high,2
+AC-10,AC,US-05,"Given the contact form is valid, when I submit it, then my mail client opens with the recipient, subject and message pre-filled, and nothing is stored on the server.",high,2
+AC-11,AC,US-05,"Given the Contact section, when I look for other channels, then GitHub and LinkedIn links are available, and no phone number or address is shown.",high,2
+AC-12,AC,US-06,"Given I open the site for the first time, when the page loads, then the dark burgundy theme is shown (also without JavaScript), and the mobile browser bar uses the same colour.",high,2
+AC-13,AC,US-06,"Given I press the theme button, when I reload or open another language, then my choice is kept.",high,2
+AC-14,AC,US-06,"Given a 375 px screen, when I open the menu and select a section, then the menu closes and the page scrolls to that section; the menu can also be closed with Esc.",high,2
+AC-15,AC,US-07,"Given I use only the keyboard, when I press Tab from the top of the page, then the first focusable element is a ""Skip to content"" link, every interactive element has a visible focus indicator, and all controls can be operated.",high,2
+AC-16,AC,US-07,"Given an automated accessibility check, when it runs on each language page in both themes, then there are no serious or critical violations and text contrast is at least 4.5:1.",high,2
+AC-17,AC,US-08,"Given any page, when I scroll to the footer, then a short privacy statement in the current language explains that the site uses no analytics or trackers, sets no cookies of its own, names the host's security cookie, and only stores the theme and language choice in my browser.",high,1
+AC-18,AC,US-09,"Given I open a non-existent URL on the deployed site, when the server responds, then a 404 page with links to the KK, RU and EN home pages is shown.",high,2
+AC-19,AC,US-09,"Given I open the deployed site with `http://`, when the page loads, then I am redirected to `https://`.",high,2

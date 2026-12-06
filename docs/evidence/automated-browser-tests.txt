@@ -1,0 +1,35 @@
+PASS  [AC-01] name and language selector visible without scrolling (1280 px)
+PASS  [NFR-08] no console or script errors on /en/
+PASS  [AC-02] /kk/ at 320 px has no horizontal scroll
+PASS  [AC-02] /ru/ at 320 px has no horizontal scroll
+PASS  [AC-02] /en/ at 320 px has no horizontal scroll
+PASS  [AC-02] /kk/ at 375 px has no horizontal scroll
+PASS  [AC-02] /ru/ at 375 px has no horizontal scroll
+PASS  [AC-02] /en/ at 375 px has no horizontal scroll
+PASS  [AC-02] /kk/ at 768 px has no horizontal scroll
+PASS  [AC-02] /ru/ at 768 px has no horizontal scroll
+PASS  [AC-02] /en/ at 768 px has no horizontal scroll
+PASS  [AC-03] Kazakh link points to the current section
+PASS  [AC-03] Kazakh page opens with lang=kk at #projects
+PASS  [AC-04] root opens the saved language
+PASS  [AC-04] first visit to / shows the full English page; RU button switches <html lang> to ru
+PASS  [AC-05] page titles differ per language
+PASS  [AC-09] /kk/ empty form: 3 invalid fields, focus on name, localized message
+PASS  [AC-09] /kk/ invalid e-mail and short message are rejected
+PASS  [AC-09] /ru/ empty form: 3 invalid fields, focus on name, localized message
+PASS  [AC-09] /ru/ invalid e-mail and short message are rejected
+PASS  [AC-09] /en/ empty form: 3 invalid fields, focus on name, localized message
+PASS  [AC-09] /en/ invalid e-mail and short message are rejected
+PASS  [NFR-05] opening the mail app causes no CSP violation
+PASS  [AC-10] valid form builds a mailto link with recipient, subject and Kazakh text intact
+PASS  [AC-10] valid form shows the hand-off message
+PASS  [AC-12] first visit shows the dark burgundy theme
+PASS  [AC-13] chosen light theme is kept on another language page
+PASS  [AC-13] theme button reports state with aria-pressed
+PASS  [AC-14] menu hidden by default, opens, closes on link and on Esc
+PASS  [AC-15] first Tab focuses the skip link with a visible outline
+PASS  [AC-18] unknown URL returns 404 with links to three languages
+PASS  [NFR-08] without JS: content and navigation visible
+PASS  [NFR-04] no third-party requests
+
+33/33 checks passed

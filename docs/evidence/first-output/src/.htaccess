@@ -1,0 +1,61 @@
+# ------------------------------------------------------------
+# Apache config for InfinityFree (copied to dist/.htaccess)
+# ------------------------------------------------------------
+
+# ----- basics -----
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
+# ----- encoding and types -----
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .svg .txt
+AddType text/css .css
+AddType text/javascript .js
+AddType image/svg+xml .svg
+AddType font/woff .woff
+AddType font/woff2 .woff2
+
+# ----- HTTPS redirect -----
+# InfinityFree terminates TLS at a proxy, so %{HTTPS} alone is unreliable.
+# Redirect only when neither the proxy nor Apache reports HTTPS.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
+# ----- security headers -----
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "no-referrer"
+  Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+  Header always set X-Frame-Options "DENY"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  # Only the bare free subdomain has a certificate: no includeSubDomains, no preload.
+  Header always set Strict-Transport-Security "max-age=31536000"
+</IfModule>
+
+# ----- caching -----
+# CSS, JS, fonts and the favicon are linked with ?v=<content hash>,
+# so they can be cached for a year. HTML is always revalidated.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2?|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# ----- compression (may already be done by the host's proxy) -----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript image/svg+xml
+</IfModule>
+
+# ----- block hidden files except .well-known -----
+<IfModule mod_rewrite.c>
+  RewriteRule (^|/)\.(?!well-known/) - [F,L]
+</IfModule>

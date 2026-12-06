@@ -1,0 +1,4 @@
+Repository: https://github.com/saltanatkubiyeva/tsis01-24B031855
+Release tag: v1.0
+Vibe platform: Claude (claude.ai), model Claude Opus 5.5 — conversation "Personal website build plan"
+Vibe platform project: (claude.ai conversation; the six exchanges are reproduced in ai/exchange-01.md … exchange-06.md and 03_AI_Evidence.pdf)
